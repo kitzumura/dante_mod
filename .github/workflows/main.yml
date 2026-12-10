@@ -21,7 +21,7 @@ jobs:
       run: cargo install cargo-skyline
 
     - name: Compilar Plugin
-      run: cargo skyline build --release
+      run: yes | cargo skyline build --release
 
     - name: Guardar Mod Terminado
       uses: actions/upload-artifact@v4
