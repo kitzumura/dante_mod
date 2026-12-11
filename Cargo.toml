@@ -11,8 +11,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 skyline = { git = "https://github.com/jam1garner/skyline-rs.git" }
-smash = { git = "https://github.com/ultimate-research/smash-rs.git" }
-smashline = { git = "https://github.com/ultimate-research/smashline.git" }
+smashline = { git = "https://github.com/HDR-Development/smashline.git" }
 
 [profile.dev]
 panic = "abort"
