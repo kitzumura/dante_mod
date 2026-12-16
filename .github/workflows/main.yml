@@ -8,10 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Configurar Rust
+      - name: Instalar Rust Actual
         uses: dtolnay/rust-toolchain@nightly
         with:
-          toolchain: nightly-2023-09-20
           components: rust-src
 
       - name: Instalar cargo-skyline
