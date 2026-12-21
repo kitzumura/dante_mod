@@ -1,4 +1,4 @@
-name: Compilar Plugin Smash
+name: Compilar Dante Mod
 
 on: [push, workflow_dispatch]
 
@@ -8,23 +8,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 1. Instalar la versión exacta de Rust que usa Skyline (evita la búsqueda de Git)
-      - name: Instalar Rust Pinned
-        uses: dtolnay/rust-toolchain@master
+      - name: Instalar Rust Nightly
+        uses: dtolnay/rust-toolchain@nightly
         with:
-          toolchain: nightly-2022-09-20
           components: rust-src
 
-      # 2. Instalar la herramienta de Smash
       - name: Instalar cargo-skyline
-        run: cargo install cargo-skyline --version 3.5.0
+        run: cargo install cargo-skyline
 
-      # 3. Compilar el mod (ahora sí tardará solo 1 o 2 minutos)
+      - name: Vincular Toolchain de Switch
+        run: |
+          rustup toolchain link skyline $(rustc --print sysroot)
+
       - name: Compilar Plugin
-        run: cargo skyline build --release
+        run: cargo skyline build --release -- -vv
 
-      # 4. Guardar el archivo para descargar
-      - name: Subir Archivo NSO
+      - name: Guardar Mod Terminado
         uses: actions/upload-artifact@v4
         with:
           name: Dante_Cloud_Plugin
